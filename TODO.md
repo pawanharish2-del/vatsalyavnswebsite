@@ -23,6 +23,7 @@ Everything marked `[CONFIRM: ...]` or `[REVIEW BY DOCTOR]` must be verified by h
 - [ ] **[CONFIRM: Hosting supports PHP]** — Current HTTP response headers from `vatsalyavns.co.in` show `x-powered-by: PHP/8.2.37` on Hostinger/LiteSpeed, so both `.htaccess` 301 redirects and `mail-handler.php` should work. Test live delivery to `hospitalvatsalyachildren@gmail.com` (configure SMTP if `mail()` is restricted).
 - [ ] **[CONFIRM: Dental gallery photos & rights]** — Confirm which photos from the live `/dental_gallery/` belong to Vatsalya Dental Care vs stock imagery (note: old `Wellbabyclinic.jpg` had a `Jd` watermark and has been excluded).
 - [ ] **[CONFIRM: Privacy Policy legal review]** — Review `/privacy-policy/` with hospital management before launch.
+- [ ] **[CONFIRM: Mascot name ("Pip")]** — Baby elephant doctor mascot currently uses placeholder name `Pip`. Confirm or replace with the hospital's preferred name before launch.
 
 ## `[REVIEW BY DOCTOR]` — Clinical & Service Copy (All Built Pages)
 *(Sign off on clinical wording, red-flag "When to come" signs, and FAQs on every page below before launch.)*

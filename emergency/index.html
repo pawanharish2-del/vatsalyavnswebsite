@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="../favicon-32x32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="../favicon-16x16.png" sizes="16x16">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <meta name="theme-color" content="#0B63B8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +93,9 @@
       </div>
       <div class="topbar__right">
         <span class="topbar__hours">OPD: Mon–Sat 10 AM–4 PM &amp; 7–9 PM | Sun 11 AM–4 PM</span>
+        <button class="anim-toggle" type="button" data-anim-toggle aria-pressed="false">
+          <span data-anim-toggle-label>Pause animations</span>
+        </button>
       </div>
     </div>
   </div>
@@ -234,6 +238,21 @@
               <a class="btn btn--emergency" href="tel:+919838713111">Call Emergency: +91-9838713111</a>
           <a class="btn btn--outline" href="tel:+919838585111">Call +91-9838585111</a>
             </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-top:1.25rem;padding:0.7rem 0.95rem;background:#FFFFFF;border:1px solid var(--color-border);border-radius:14px;max-width:420px;">
+            <svg width="46" height="48" viewBox="0 0 144 156" fill="none" aria-hidden="true">
+              <circle cx="47" cy="45" r="12" fill="#D9A77A" stroke="#1D3B5C" stroke-width="3"/>
+              <circle cx="97" cy="45" r="12" fill="#D9A77A" stroke="#1D3B5C" stroke-width="3"/>
+              <ellipse cx="72" cy="115" rx="28" ry="27" fill="#DCECFB" stroke="#1D3B5C" stroke-width="3"/>
+              <circle cx="72" cy="68" r="30" fill="#D9A77A" stroke="#1D3B5C" stroke-width="3"/>
+              <ellipse cx="72" cy="76" rx="13" ry="10" fill="#F7E4CE" stroke="#1D3B5C" stroke-width="2.2"/>
+              <ellipse cx="72" cy="72" rx="4.5" ry="3.2" fill="#1D3B5C"/>
+              <path d="M66 80c3 3 9 3 12 0" stroke="#1D3B5C" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="59" cy="63" r="4" fill="#1D3B5C"/><circle cx="85" cy="63" r="4" fill="#1D3B5C"/>
+              <g transform="rotate(-14 86 50)"><rect x="75" y="45" width="24" height="10" rx="5" fill="#FFF3D1" stroke="#1D3B5C" stroke-width="2.2"/></g>
+              <path d="M72 118l-4-4a3 3 0 0 1 4-4 3 3 0 0 1 4 4l-4 4z" fill="#E8655A"/>
+            </svg>
+            <span style="font-size:0.88rem;color:var(--color-text-muted);line-height:1.4;"><strong style="color:var(--color-calm-navy);display:block;">Calm, steady care 24x7</strong>Our team is ready to support your child and family at every step.</span>
+          </div>
           </div>
           <div class="page-hero__media">
           <img src="../assets/img/pediatric-emergency.webp" width="800" height="658" fetchpriority="high" alt="Emergency oxygen care for a child">
@@ -307,6 +326,7 @@
         </div>
 
         <aside aria-label="Service quick actions">
+          
           <div class="sidebar-card sidebar-card--calm">
             <h3>24x7 Emergency Desk</h3>
             <p>Please call ahead if you are on the way so our care team can prepare for your child.</p>
@@ -337,12 +357,8 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="footer-brand">
-            <img src="../assets/img/vatsalya-logo-128.webp" width="48" height="48" loading="lazy" alt="Vatsalya logo">
-            <div>
-              <div class="footer-brand__name">Vatsalya Superspeciality<br>Children Hospital</div>
-              <div class="footer-brand__sub">Orderly Bazar, Varanasi</div>
-            </div>
+          <div class="footer-logo-card">
+            <img src="../assets/img/vatsalya-logo-full.webp" width="720" height="244" loading="lazy" alt="Vatsalya Children Hospital (A Super Speciality Unit) — Where Compassion Meets Quality">
           </div>
           <p>Dedicated pediatric, neonatal, emergency and family dental care in Varanasi. Open 24x7 for urgent care with in-house paediatricians, laboratory, pharmacy and ambulance support.</p>
         </div>

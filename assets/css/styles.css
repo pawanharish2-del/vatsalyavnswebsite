@@ -21,13 +21,14 @@
   --color-primary-dark: #084B8C;
   --color-primary-light: #E8F2FC;
 
-  /* --- Logo-Matched Brand Accents (used sparingly) --- */
-  --color-logo-rose: #D81274;       /* Inspired by logo cross #E5097F */
-  --color-logo-rose-text: #AD0E5C;  /* AA-safe text on white */
-  --color-logo-rose-soft: #FDF0F6;
-  --color-logo-plum: #7A206E;       /* Inspired by mother & child #A82682 */
-  --color-logo-plum-soft: #F7EFF6;
-  --color-logo-amber: #C96208;      /* Inspired by arc #E07010 */
+  /* --- Logo-Matched Brand Accents (sampled from official logo) --- */
+  --color-logo-rose: #B64774;       /* Official logo cross */
+  --color-logo-rose-text: #92315A;  /* AA-safe text on white */
+  --color-logo-rose-soft: #FBF0F4;
+  --color-logo-plum: #743566;       /* Official logo mother & child */
+  --color-logo-plum-soft: #F6EFF5;
+  --color-logo-amber: #C08040;      /* Official logo accent arc */
+  --color-logo-green: #086540;      /* Official logo VATSALYA wordmark */
 
   /* --- Friendly Pediatric Accents (sparingly) --- */
   --color-coral: #E8655A;
@@ -2086,6 +2087,23 @@ ul, ol {
   }
 }
 
+.footer-logo-card {
+  display: inline-block;
+  background: #FFFFFF;
+  padding: 0.65rem 0.9rem;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-4);
+  max-width: 100%;
+}
+
+.footer-logo-card img {
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 .footer-brand {
   display: flex;
   align-items: center;
@@ -2602,5 +2620,444 @@ ul, ol {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
+}
+
+/* ==========================================================================
+   Children's Animation Upgrade — Playful, Lightweight & Respectful
+   Only transform & opacity (plus stroke-dashoffset for bird flight path)
+   ========================================================================== */
+
+/* --- Top-bar Pause / Play Animations Button --- */
+.anim-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+.site-header .anim-toggle {
+  color: var(--color-calm-navy);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-soft);
+}
+.anim-toggle:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.site-header .anim-toggle:hover {
+  background: var(--color-primary-light);
+}
+
+/* --- Global Pause & Hidden-Tab Pause --- */
+html.anim-paused *,
+html.anim-paused *::before,
+html.anim-paused *::after,
+html.anim-tab-hidden *,
+html.anim-tab-hidden *::before,
+html.anim-tab-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* --- Off-screen pause for looping elements --- */
+[data-anim-loop]:not(.is-inview) *,
+[data-anim-loop]:not(.is-inview) {
+  animation-play-state: paused !important;
+}
+
+/* --- Keyframes (transform + opacity only; stroke-dashoffset for path) --- */
+@keyframes wordBounceIn {
+  0%   { transform: translateY(12px) scale(0.96); }
+  55%  { transform: translateY(-4px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes elephantWave {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-16deg); }
+  50%      { transform: rotate(8deg); }
+  75%      { transform: rotate(-12deg); }
+}
+
+@keyframes mascotBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.12); }
+}
+
+@keyframes cloudDrift {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(24px); }
+}
+
+@keyframes sunSpinGentle {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(6deg); }
+}
+
+@keyframes waveSlow {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(-28px); }
+}
+
+@keyframes iconWiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25%      { transform: rotate(-10deg) scale(1.08); }
+  60%      { transform: rotate(9deg) scale(1.08); }
+}
+
+@keyframes balloonPop {
+  0%   { transform: scale(1); opacity: 1; }
+  40%  { transform: scale(1.28); opacity: 0.9; }
+  100% { transform: scale(0.2); opacity: 0; }
+}
+
+@keyframes sparklePulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+  50%      { transform: scale(1.22) rotate(18deg); opacity: 1; }
+}
+
+@keyframes confettiFall {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--dx, 30px), 170px) rotate(320deg); opacity: 0; }
+}
+
+/* --- Hero Sky Scene (max 3 looping animations visible: cloud, sun, blink) --- */
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero-cloud {
+  position: absolute;
+  opacity: 0.85;
+}
+.hero-cloud--1 {
+  top: 18px;
+  left: -24px;
+  width: 190px;
+  animation: cloudDrift 16s ease-in-out infinite;
+}
+.hero-cloud--2 {
+  display: none;
+}
+@media (min-width: 768px) {
+  .hero-cloud--2 {
+    display: block;
+    top: 38px;
+    right: 3%;
+    width: 145px;
+    opacity: 0.72;
+  }
+}
+
+.hero-sun {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 64px;
+  height: 64px;
+}
+@media (min-width: 768px) {
+  .hero-sun {
+    top: 20px;
+    right: 32%;
+    width: 80px;
+    height: 80px;
+  }
+}
+.hero-sun-rays {
+  transform-origin: center;
+  animation: sunSpinGentle 10s ease-in-out infinite;
+}
+
+/* --- Tappable Balloons (real buttons, never over text/CTAs) --- */
+.balloon-rack {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.balloon-btn {
+  position: absolute;
+  pointer-events: auto;
+  background: transparent;
+  border: 0;
+  padding: 2px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform 200ms var(--ease);
+}
+.balloon-btn:hover { transform: scale(1.12); }
+.balloon-btn:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.balloon-btn.is-popped {
+  animation: balloonPop 380ms ease-out forwards;
+  pointer-events: none;
+}
+.balloon-btn--1 { top: 88px; right: 12px; width: 42px; height: 64px; }
+.balloon-btn--2,
+.balloon-btn--3 { display: none; }
+@media (min-width: 768px) {
+  .balloon-btn--1 { top: 18px; left: 42%; right: auto; width: 46px; height: 70px; }
+  .balloon-btn--2 { display: block; bottom: 52px; right: 18px; width: 42px; height: 64px; }
+  .balloon-btn--3 { display: block; top: 120px; right: 20px; width: 38px; height: 58px; }
+}
+
+/* --- Heading Words Bounce In (stays opacity:1 immediately for LCP!) --- */
+.hero__title .w {
+  display: inline-block;
+  animation: wordBounceIn 620ms var(--ease) both;
+}
+.hero__title .w:nth-child(2) { animation-delay: 80ms; }
+.hero__title .w:nth-child(3) { animation-delay: 160ms; }
+.hero__title .w:nth-child(4) { animation-delay: 240ms; }
+
+/* --- Mascot Elephant (waves once on load, blinks calmly) --- */
+.hero-mascot {
+  display: none;
+}
+@media (min-width: 960px) {
+  .hero-mascot {
+    display: block;
+    position: absolute;
+    bottom: -26px;
+    right: -20px;
+    width: 122px;
+    height: auto;
+    filter: drop-shadow(0 8px 16px rgba(16, 42, 67, 0.12));
+    pointer-events: none;
+    z-index: 3;
+  }
+}
+.el-wave-arm {
+  transform-box: fill-box;
+  transform-origin: 18% 82%;
+  animation: elephantWave 1.1s ease-in-out 0.35s 2;
+}
+.el-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascotBlink 5.2s ease-in-out infinite;
+}
+
+/* --- Staggered Reveal (visible by default without JS!) --- */
+html.js-anim .reveal {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+  transition: opacity 480ms var(--ease), transform 480ms var(--ease);
+}
+html.js-anim .reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+html.js-anim .reveal-d1 { transition-delay: 60ms; }
+html.js-anim .reveal-d2 { transition-delay: 120ms; }
+html.js-anim .reveal-d3 { transition-delay: 180ms; }
+html.js-anim .reveal-d4 { transition-delay: 240ms; }
+html.js-anim .reveal-d5 { transition-delay: 300ms; }
+
+/* --- Moving Wavy Section Dividers --- */
+.wave-divider--animated svg {
+  width: 108%;
+  margin-left: -2%;
+  animation: waveSlow 14s ease-in-out infinite;
+}
+
+/* --- Bird Flight Path between sections (desktop only) --- */
+.bird-trail-band {
+  display: none;
+}
+@media (min-width: 768px) {
+  .bird-trail-band {
+    display: block;
+    position: relative;
+    height: 76px;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none;
+  }
+  .bird-trail-svg {
+    width: 100%;
+    height: 76px;
+  }
+  .bird-trail-path {
+    stroke-dasharray: 980;
+    stroke-dashoffset: 980;
+    transition: stroke-dashoffset 1800ms var(--ease);
+  }
+  .bird-trail-band.is-drawn .bird-trail-path {
+    stroke-dashoffset: 0;
+  }
+  .bird-flyer {
+    transform: translateX(-80px);
+    opacity: 0;
+    transition: transform 1800ms var(--ease), opacity 400ms ease;
+  }
+  .bird-trail-band.is-drawn .bird-flyer {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* --- Giraffe Height Chart (fills as Well Baby scrolls into view) --- */
+.wellbaby-mascot-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+.giraffe-chart-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  background: #FFFFFF;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow-xs);
+}
+.chart-fill-bar {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transform: scaleY(0.12);
+  transition: transform 1100ms var(--ease);
+}
+.giraffe-chart-wrap.is-grown .chart-fill-bar {
+  transform: scaleY(1);
+}
+.rabbit-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: #FFFFFF;
+  border: 1.5px solid #B6E4D9;
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-xs);
+}
+.rabbit-badge-wrap strong {
+  display: block;
+  font-family: var(--font-heading);
+  color: var(--color-mint-text);
+  font-size: 0.96rem;
+}
+.rabbit-badge-wrap span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+}
+
+/* --- Interactive Micro-Animations (disabled in calm sections!) --- */
+.service-card:hover .service-card__icon,
+.service-card:focus-within .service-card__icon,
+.service-card:active .service-card__icon,
+.quick-card:hover .quick-card__icon,
+.quick-card:focus-visible .quick-card__icon {
+  animation: iconWiggle 520ms var(--ease);
+}
+
+/* Playful button squash & bounce (calm/emergency buttons stay steady) */
+.btn:not(.btn--emergency):hover {
+  transform: translateY(-2px) scale(1.02);
+}
+.btn:not(.btn--emergency):active {
+  transform: translateY(1px) scale(0.96, 0.92);
+}
+
+/* Doctor card lift + tiny star sparkle */
+.doctor-card {
+  position: relative;
+  transition: transform 260ms var(--ease), box-shadow 260ms var(--ease);
+}
+.doctor-card::after {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 1.2rem;
+  color: var(--color-sun);
+  opacity: 0;
+  transform: scale(0.5) rotate(-20deg);
+  transition: opacity 220ms ease, transform 280ms var(--ease);
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(16, 42, 67, 0.25);
+}
+.doctor-card:hover,
+.doctor-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.doctor-card:hover::after,
+.doctor-card:focus-within::after {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* Dental sparkling tooth */
+.sparkle-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparklePulse 2.8s ease-in-out infinite;
+}
+
+/* Confetti on appointment success */
+.celebration-wrap {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 20;
+}
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 9px;
+  height: 12px;
+  border-radius: 3px;
+  animation: confettiFall 1.8s var(--ease) forwards;
+}
+
+/* Calm overrides: ZERO bouncing/wiggling inside calm/emergency pages */
+.section--calm .btn:hover,
+.page-hero--calm .btn:hover,
+.critical-card .btn:hover {
+  transform: none;
+}
+.section--calm .critical-card,
+.page-hero--calm * {
+  animation: none !important;
+}
+
+/* Reduced motion forces finished still artwork immediately */
+@media (prefers-reduced-motion: reduce) {
+  html.js-anim .reveal { opacity: 1 !important; transform: none !important; }
+  .chart-fill-bar { transform: scaleY(1) !important; }
+  .bird-trail-path { stroke-dashoffset: 0 !important; }
+  .bird-flyer { transform: translateX(0) !important; opacity: 1 !important; }
+  .balloon-btn { display: none; }
+}
+html.anim-paused .chart-fill-bar { transform: scaleY(1) !important; }
+html.anim-paused .bird-trail-path { stroke-dashoffset: 0 !important; }
+html.anim-paused .bird-flyer { transform: translateX(0) !important; opacity: 1 !important; }
+html.anim-paused .el-eyes,
+html.anim-paused .el-wave-arm,
+html.anim-paused .hero-cloud,
+html.anim-paused .hero-sun-rays,
+html.anim-paused .wave-divider--animated svg,
+html.anim-paused .sparkle-star {
+  animation: none !important;
 }

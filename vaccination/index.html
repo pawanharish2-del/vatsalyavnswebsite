@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="../favicon-32x32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="../favicon-16x16.png" sizes="16x16">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <meta name="theme-color" content="#0B63B8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +93,9 @@
       </div>
       <div class="topbar__right">
         <span class="topbar__hours">OPD: Mon–Sat 10 AM–4 PM &amp; 7–9 PM | Sun 11 AM–4 PM</span>
+        <button class="anim-toggle" type="button" data-anim-toggle aria-pressed="false">
+          <span data-anim-toggle-label>Pause animations</span>
+        </button>
       </div>
     </div>
   </div>
@@ -234,6 +238,7 @@
               <a class="btn btn--primary" href="../appointment/">Book appointment</a>
           <a class="btn btn--outline" href="tel:+919838713111">Call +91-9838713111</a>
             </div>
+            
           </div>
           <div class="page-hero__media">
           <img src="../assets/img/immunization-care.webp" width="840" height="630" fetchpriority="high" alt="Young child receiving a vaccination comfortably seated on mother&#x27;s lap">
@@ -307,6 +312,25 @@
         </div>
 
         <aside aria-label="Service quick actions">
+          <div class="rabbit-badge-wrap" style="margin-bottom:1.25rem;" aria-hidden="true">
+            <svg width="70" height="76" viewBox="0 0 144 156" fill="none">
+              <ellipse cx="54" cy="30" rx="10" ry="24" transform="rotate(-10 54 30)" fill="#FFF8F4" stroke="#1D3B5C" stroke-width="3"/>
+              <ellipse cx="54" cy="32" rx="5" ry="15" transform="rotate(-10 54 32)" fill="#F9C5CE"/>
+              <ellipse cx="89" cy="30" rx="10" ry="24" transform="rotate(10 89 30)" fill="#FFF8F4" stroke="#1D3B5C" stroke-width="3"/>
+              <ellipse cx="89" cy="32" rx="5" ry="15" transform="rotate(10 89 32)" fill="#F9C5CE"/>
+              <path d="M53 45l4-13h30l4 13H53z" fill="#FFFFFF" stroke="#1D3B5C" stroke-width="2.6"/>
+              <path d="M72 35v7M68.5 38.5h7" stroke="#E8655A" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M48 100c0-9 10-16 24-16s24 7 24 16l6 38H42l6-38z" fill="#E9F8F4" stroke="#1D3B5C" stroke-width="3"/>
+              <circle cx="72" cy="68" r="26" fill="#FFF8F4" stroke="#1D3B5C" stroke-width="3"/>
+              <circle cx="62" cy="67" r="3.8" fill="#1D3B5C"/><circle cx="82" cy="67" r="3.8" fill="#1D3B5C"/>
+              <path d="M69 73l3 3 3-3" fill="#F08A9A" stroke="#1D3B5C" stroke-width="1.8"/>
+              <path d="M66 79c3 3 9 3 12 0" stroke="#1D3B5C" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="106" cy="112" r="21" fill="#F4C44E" stroke="#1D3B5C" stroke-width="2.8"/>
+              <text x="106" y="109" text-anchor="middle" font-family="Nunito,sans-serif" font-size="9" font-weight="800" fill="#102A43">BE</text>
+              <text x="106" y="120" text-anchor="middle" font-family="Nunito,sans-serif" font-size="8.5" font-weight="800" fill="#102A43">BRAVE</text>
+            </svg>
+            <div><strong>Be brave!</strong><span>Bring your vaccination card for gentle, calm care.</span></div>
+          </div>
           <div class="sidebar-card sidebar-card--calm">
             <h3>Need Help or a Visit Slot?</h3>
             <p>Call our reception desk directly or send an online appointment request.</p>
@@ -337,12 +361,8 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="footer-brand">
-            <img src="../assets/img/vatsalya-logo-128.webp" width="48" height="48" loading="lazy" alt="Vatsalya logo">
-            <div>
-              <div class="footer-brand__name">Vatsalya Superspeciality<br>Children Hospital</div>
-              <div class="footer-brand__sub">Orderly Bazar, Varanasi</div>
-            </div>
+          <div class="footer-logo-card">
+            <img src="../assets/img/vatsalya-logo-full.webp" width="720" height="244" loading="lazy" alt="Vatsalya Children Hospital (A Super Speciality Unit) — Where Compassion Meets Quality">
           </div>
           <p>Dedicated pediatric, neonatal, emergency and family dental care in Varanasi. Open 24x7 for urgent care with in-house paediatricians, laboratory, pharmacy and ambulance support.</p>
         </div>
