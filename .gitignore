@@ -1,0 +1,16 @@
+# Crawled reference archive from the old WordPress site (do not publish)
+_reference/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local logs & temp files
+*.log
+*.tmp
+node_modules/
