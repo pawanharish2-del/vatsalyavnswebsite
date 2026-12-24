@@ -1882,7 +1882,9 @@ ul, ol {
   font-weight: 700;
   color: var(--color-calm-navy);
   padding-right: var(--space-3);
-  width: 92px;
+  width: 108px;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .hours-table tr:last-child td {
